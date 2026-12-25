@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توصيل أبو علندة بدينار</title>
+<meta name="description" content="اكتب شو بدك، ومن وين، ولوين. والطلب بوصلنا على واتساب.">
+<meta property="og:title" content="توصيل أبو علندة بدينار">
+<meta property="og:description" content="اكتب شو بدك، ومن وين، ولوين. والطلب بوصلنا على واتساب.">
+<meta name="theme-color" content="#123c5a">
+<meta name="format-detection" content="telephone=no">
+<style>
+* { -webkit-box-sizing: border-box; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #e9eef2; color: #14232e; font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; font-size: 19px; line-height: 1.55; }
+.hide { display: none !important; }
+.top { background: #123c5a; color: #fff; padding: 18px 16px 20px; }
+.in { max-width: 560px; margin: 0 auto; }
+h1 { margin: 0; font-size: 27px; line-height: 1.35; }
+.top p { margin: 4px 0 0; color: #d5e3ed; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 12px 12px 40px; }
+.box { background: #fff; border-radius: 12px; padding: 16px 14px; margin-bottom: 12px; }
+label, .q { display: block; font-size: 23px; font-weight: bold; margin: 0 0 8px; line-height: 1.4; }
+input, textarea { display: block; width: 100%; font-family: inherit; font-size: 20px; line-height: 1.5; color: #14232e; background: #fff; border: 2px solid #8399a8; border-radius: 10px; padding: 11px 12px; margin: 0; -webkit-appearance: none; appearance: none; }
+textarea { height: 96px; resize: vertical; }
+input:focus, textarea:focus { border-color: #0b63a5; outline: 2px solid #0b63a5; }
+input[type=tel] { direction: ltr; text-align: right; }
+::-webkit-input-placeholder { color: #667a87; }
+::placeholder { color: #667a87; opacity: 1; }
+button, .btn { display: block; width: 100%; min-height: 54px; font-family: inherit; font-size: 20px; font-weight: bold; line-height: 1.4; text-align: center; text-decoration: none; border: 2px solid #123c5a; border-radius: 10px; padding: 11px 12px; margin: 0; background: #fff; color: #123c5a; cursor: pointer; -webkit-appearance: none; appearance: none; }
+button:focus, .btn:focus { outline: 3px solid #f0a500; }
+.send { background: #0b7a43; border-color: #0b7a43; color: #fff; font-size: 24px; min-height: 66px; }
+.loc { background: #123c5a; color: #fff; margin-bottom: 10px; }
+.cats { margin: 10px -4px 0; }
+.cats:after { content: ""; display: table; clear: both; }
+.cats span { float: right; width: 50%; padding: 4px; }
+.cats button { font-size: 18px; padding: 8px 4px; min-height: 50px; }
+.cats button.on { background: #123c5a; color: #fff; }
+.shops button { margin-top: 8px; font-size: 18px; text-align: right; font-weight: normal; background: #eef4f8; border-color: #c3d2dc; color: #14232e; }
+.ok, .warn, .err { border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; }
+.ok { background: #dff3e7; color: #0a4d2b; }
+.warn { background: #fff0cc; color: #5c4000; }
+.err { background: #fde3e0; color: #8a1509; font-weight: bold; margin: 10px 0 0; }
+.link { border: 0; background: none; text-decoration: underline; font-size: 18px; font-weight: normal; }
+.saved { font-size: 20px; }
+.saved b { direction: ltr; display: inline-block; }
+.note { margin: 10px 2px; color: #435865; font-size: 17px; text-align: center; }
+.last { margin-bottom: 12px; font-weight: normal; }
+.gap { margin-top: 12px; }
+.big { font-size: 25px; font-weight: bold; line-height: 1.45; margin: 0 0 8px; }
+.url { direction: ltr; text-align: left; word-wrap: break-word; word-break: break-all; font-size: 17px; background: #eef4f8; padding: 12px; border-radius: 10px; -webkit-user-select: all; user-select: all; }
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <h1 id="title">توصيل أبو علندة بدينار</h1>
+  <p id="sub">عبّي الطلب وابعته على واتساب</p>
+</div></div>
+
+<div class="wrap">
+  <noscript><div class="box">الصفحة بدها متصفح يدعم جافاسكربت. افتح الرابط من كروم أو سفاري.</div></noscript>
+
+  <!-- صفحة الزبون -->
+  <form id="order" class="hide" novalidate>
+    <button type="button" id="last" class="last hide"></button>
+
+    <div class="box">
+      <label for="what">1. شو بدك؟</label>
+      <textarea id="what" maxlength="500" placeholder="مثال: خبز بدينار"></textarea>
+      <div id="e-what" class="err hide" role="alert">اكتب شو بدك نجيبلك</div>
+    </div>
+
+    <div class="box">
+      <label for="from">2. من وين؟</label>
+      <input id="from" type="text" maxlength="120" autocomplete="off" placeholder="اسم المحل">
+      <div id="cats" class="cats"></div>
+      <div id="shops" class="shops"></div>
+      <div id="e-from" class="err hide" role="alert">اكتب اسم المحل، أو اختار «من أقرب محل»</div>
+    </div>
+
+    <div class="box">
+      <div class="q">3. لوين نوصّل؟</div>
+      <div id="locmsg" class="hide" role="status"></div>
+      <button type="button" id="loc" class="loc">وصّل لموقعي الحالي</button>
+      <input id="addr" type="text" maxlength="200" aria-label="وصف العنوان" placeholder="إسكان الكهرباء، عمارة 5">
+      <div id="e-addr" class="err hide" role="alert">حدّد موقعك أو اكتب العنوان</div>
+    </div>
+
+    <div class="box">
+      <div id="phonesaved" class="saved hide">
+        رقمك: <b id="phonetxt"></b>
+        <button type="button" id="phonechg" class="link">تغيير الرقم</button>
+      </div>
+      <div id="phoneedit">
+        <label for="phone">4. رقم تلفونك</label>
+        <input id="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="07XXXXXXXX">
+        <div id="e-phone" class="err hide" role="alert">الرقم مش كامل. مثال: 07 وبعدها 8 أرقام</div>
+      </div>
+    </div>
+
+    <button type="submit" class="send">ابعت الطلب على واتساب</button>
+    <p class="note" id="price"></p>
+    <a id="call1" class="btn">ما بدك تكتب؟ اتصل فينا</a>
+    <p class="note">رقمك وعنوانك بنحفظوا على تلفونك عشان ما تعيد كتابتهم، وبيوصلوا للمندوب مع الطلب.</p>
+  </form>
+
+  <!-- بعد الإرسال -->
+  <div id="done" class="hide">
+    <div class="box">
+      <p class="big">باقي خطوة: اكبس زر الإرسال داخل واتساب</p>
+      <p>الطلب مكتوب وجاهز. إذا بعته، استنّى رد التأكيد على واتساب.</p>
+      <a id="again" class="btn send">افتح واتساب مرة ثانية</a>
+      <a id="call2" class="btn gap">اتصل فينا</a>
+      <button type="button" id="new" class="gap">طلب جديد</button>
+    </div>
+  </div>
+
+  <!-- تجهيز الرابط: بتظهر فقط إذا ما في رقم مندوب -->
+  <form id="setup" class="hide" novalidate>
+    <div class="box">
+      <p class="big">تجهيز رابط الطلبات</p>
+      <label for="s-num">رقم واتساب المندوب</label>
+      <input id="s-num" type="tel" maxlength="20" placeholder="07XXXXXXXX">
+      <div id="e-num" class="err hide" role="alert">الرقم مش كامل. مثال: 07 وبعدها 8 أرقام</div>
+      <button type="submit" class="loc gap">اعمل الرابط</button>
+    </div>
+    <div id="s-out" class="box hide">
+      <p class="big">هذا الرابط اللي بنبعت للزباين</p>
+      <div id="s-url" class="url"></div>
+      <a id="s-share" class="btn send gap">ابعته على واتساب</a>
+      <a id="s-try" class="btn gap">جرّبه</a>
+    </div>
+  </form>
+</div>
+
+<script src="config.js"></script>
+<script>
+/* ========= الإعدادات: عدّل هون بس ========= */
+var SETTINGS = {
+  // رقم المندوب ورابط الجدول موجودين بملف config.js
+  price: "التوصيل دينار واحد داخل أبو علندة، غير ثمن الأغراض.",
+  center: [31.9035, 35.9655], // وسط أبو علندة
+  maxKm: 3.5               // أبعد من هيك بنبّه إنه الموقع برا المنطقة
+};
+var SHOPS = [
+  ["مخابز وحلويات", ["مخبز أنوار مكة", "أفران رمانة", "أفران شمسين", "أفران الكعكة الذهبية", "حلويات أفاميا الشام"]],
+  ["مطاعم", ["مطاعم فتون الشام", "مطاعم الفيحاء الشامية", "شاورما الفارس ع الفحم", "سلطع برغر", "Palm Way"]],
+  ["سوبرماركت", ["هايبر ماكس", "أسواق ستي زينب", "أسواق قوت العائلة", "سوبرماركت الشروق", "سوبرماركت واحة جنين"]],
+  ["صيدليات", ["دراغ سنتر - فرع 1", "دراغ سنتر - فرع 2", "صيدلية ابن سينا", "صيدلية العراقة"]]
+];
+/* ========================================== */
+
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function show(id, on) {
+    var e = $(id), c = (" " + e.className + " ").replace(" hide ", " ");
+    e.className = (c + (on ? "" : "hide")).replace(/^\s+|\s+$/g, "");
+  }
+  function trim(s) { return String(s || "").replace(/^\s+|\s+$/g, ""); }
+  function text(e, s) { e.innerHTML = ""; e.appendChild(document.createTextNode(s)); }
+
+  // التخزين ممكن يكون مقفول (تصفح خاص)، فالصفحة لازم تضل شغالة بدونه
+  function load() {
+    try { return JSON.parse(localStorage.getItem("aa_order") || "{}") || {}; } catch (e) { return {}; }
+  }
+  function save(o) { try { localStorage.setItem("aa_order", JSON.stringify(o)); } catch (e) {} }
+
+  function digits(s) {
+    return String(s || "")
+      .replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x660; })
+      .replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x6F0; })
+      .replace(/\D/g, "");
+  }
+  // بيرجع الرقم 9627XXXXXXXX أو فاضي
+  function jo(s) {
+    var d = digits(s).replace(/^00/, "").replace(/^962/, "").replace(/^0/, "");
+    return /^7[789]\d{7}$/.test(d) ? "962" + d : "";
+  }
+  function local(n) { return "0" + n.slice(3); }
+
+  var m = /[?&]d=([^&#]*)/.exec(location.search);
+  var fromUrl = "";
+  try { fromUrl = m ? decodeURIComponent(m[1]) : ""; } catch (e) {}
+  var cfg = typeof CONFIG === "object" ? CONFIG : {};
+  var driver = jo(cfg.driver) || jo(fromUrl);
+
+  /* ---------- تجهيز الرابط ---------- */
+  if (!driver) {
+    text($("title"), "توصيل أبو علندة");
+    text($("sub"), "حط رقم المندوب مرة وحدة، وخذ الرابط");
+    show("setup", true);
+    $("setup").onsubmit = function () {
+      var n = jo($("s-num").value);
+      show("e-num", !n); show("s-out", !!n);
+      if (n) {
+        var u = location.href.split(/[?#]/)[0] + "?d=" + local(n);
+        text($("s-url"), u);
+        $("s-try").href = u;
+        $("s-share").href = "https://wa.me/?text=" + encodeURIComponent("للتوصيل داخل أبو علندة بدينار، عبّي طلبك من هون:\n" + u);
+      }
+      return false;
+    };
+    return;
+  }
+
+  /* ---------- صفحة الزبون ---------- */
+  var mem = load(), spot = null, waUrl = "";
+  show("order", true);
+  text($("price"), SETTINGS.price);
+  $("call1").href = $("call2").href = "tel:+" + driver;
+
+  // الرقم المحفوظ
+  function phoneMode(saved) {
+    show("phonesaved", saved); show("phoneedit", !saved);
+    if (saved) text($("phonetxt"), local(mem.phone));
+  }
+  if (mem.phone) $("phone").value = local(mem.phone);
+  phoneMode(!!mem.phone);
+  $("phonechg").onclick = function () { phoneMode(false); $("phone").focus(); };
+
+  // العنوان المحفوظ
+  function locMsg(cls, s) {
+    $("locmsg").className = cls; text($("locmsg"), s);
+  }
+  if (mem.addr) $("addr").value = mem.addr;
+  if (mem.spot) {
+    spot = mem.spot;
+    locMsg("ok", "بنوصّل لنفس موقع المرة الماضية. إذا إنت بمكان ثاني، اكبس الزر:");
+  }
+
+  // آخر طلب
+  if (mem.what) {
+    text($("last"), "نفس طلبك الأخير: " + mem.what.replace(/\s+/g, " ").slice(0, 50) + " - " + mem.from);
+    show("last", true);
+    $("last").onclick = function () {
+      $("what").value = mem.what; $("from").value = mem.from; show("last", false);
+      show("e-what", false); show("e-from", false);
+    };
+  }
+
+  // المحلات
+  function pick(name) {
+    $("from").value = name; $("shops").innerHTML = ""; mark(null); show("e-from", false);
+  }
+  var catBtns = [], open = null;
+  function mark(b) {
+    open = b;
+    for (var i = 0; i < catBtns.length; i++) catBtns[i].className = catBtns[i] === b ? "on" : "";
+  }
+  function button(label, fn) {
+    var b = document.createElement("button");
+    b.type = "button"; text(b, label); b.onclick = function () { fn(b); };
+    return b;
+  }
+  function addCat(group) {
+    var s = document.createElement("span");
+    var b = button(group[0], function (me) {
+      var list = $("shops"), i;
+      list.innerHTML = "";
+      if (open === me) { mark(null); return; }
+      mark(me);
+      for (i = 0; i < group[1].length; i++) {
+        (function (n) { list.appendChild(button(n, function () { pick(n); })); })(group[1][i]);
+      }
+    });
+    catBtns.push(b); s.appendChild(b); $("cats").appendChild(s);
+  }
+  for (var i = 0; i < SHOPS.length; i++) addCat(SHOPS[i]);
+  var near = document.createElement("span");
+  near.style.width = "100%";
+  near.appendChild(button("من أقرب محل، مش فارقة", function () { pick("أقرب محل"); }));
+  $("cats").appendChild(near);
+
+  // الموقع
+  function km(a, b) {
+    var r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r;
+    return Math.sqrt(x * x + y * y) * 6371;
+  }
+  function gotSpot(p) {
+    spot = [Number(p.coords.latitude.toFixed(6)), Number(p.coords.longitude.toFixed(6))];
+    text($("loc"), "حدّد موقعي من جديد"); $("loc").disabled = false;
+    show("e-addr", false);
+    if (p.coords.accuracy > 150) locMsg("warn", "أخذنا موقعك بس مش دقيق. اكتب العمارة والشارع تحت.");
+    else if (km(spot, SETTINGS.center) > SETTINGS.maxKm) locMsg("warn", "موقعك مبيّن برا أبو علندة. إذا التوصيل لبيت بالمنطقة، اكتب عنوانه تحت.");
+    else locMsg("ok", "تم، أخذنا موقعك. ويا ريت تكتب رقم العمارة والطابق.");
+  }
+  function noSpot(err) {
+    text($("loc"), "جرّب مرة ثانية"); $("loc").disabled = false;
+    locMsg("warn", (err && err.code === 1 ? "الموقع مش مسموح على تلفونك. " : "ما قدرنا ناخذ موقعك. ") +
+      (spot ? "رح نستخدم موقعك المحفوظ من المرة الماضية، فاكتب عنوانك الجديد تحت." : "عادي، اكتب عنوانك تحت."));
+  }
+  $("loc").onclick = function () {
+    if (!navigator.geolocation) { noSpot(); return; }
+    text($("loc"), "لحظة، بنحدد موقعك..."); $("loc").disabled = true;
+    navigator.geolocation.getCurrentPosition(gotSpot, function (e) {
+      if (e.code === 1) { noSpot(e); return; }
+      // الـGPS ما رد (داخل البيت مثلا): جرّب موقع الشبكة
+      navigator.geolocation.getCurrentPosition(gotSpot, noSpot, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
+  };
+
+  // إذا كتب عنوان مختلف، الموقع القديم المحفوظ ما بنبعت معه
+  $("addr").onchange = function () {
+    if (spot && spot === mem.spot && trim($("addr").value) !== mem.addr) {
+      spot = null;
+      locMsg("warn", "غيّرت العنوان، وشلنا الموقع القديم. اكبس الزر إذا بدك نوخذ موقعك الحالي.");
+    }
+  };
+
+  // بنسجل الطلب بالجدول بالخلفية. إذا ما زبط، الواتساب بيضل شغال عادي
+  function record(o) {
+    if (!cfg.sheet) return;
+    var body = JSON.stringify(o);
+    try { if (navigator.sendBeacon && navigator.sendBeacon(cfg.sheet, body)) return; } catch (e) {}
+    try { var x = new XMLHttpRequest(); x.open("POST", cfg.sheet); x.setRequestHeader("Content-Type", "text/plain;charset=utf-8"); x.send(body); } catch (e) {}
+  }
+
+  $("order").onsubmit = function () {
+    $("addr").onchange();
+    var what = trim($("what").value), from = trim($("from").value), addr = trim($("addr").value);
+    var phone = jo($("phone").value);
+    var bad = [["what", !what], ["from", !from], ["addr", !addr && !spot], ["phone", !phone]], first = null;
+    for (var i = 0; i < bad.length; i++) {
+      show("e-" + bad[i][0], bad[i][1]);
+      if (bad[i][1] && !first) first = bad[i][0];
+    }
+    if (first) {
+      if (first === "phone") phoneMode(false);
+      if (first === "addr") $("loc").scrollIntoView(); else $(first).focus();
+      return false;
+    }
+    mem = { phone: phone, addr: addr, spot: spot, what: what, from: from };
+    save(mem);
+
+    var msg = "*طلب توصيل جديد*\n\n*الطلب:* " + what + "\n*من:* " + from;
+    if (addr) msg += "\n*إلى:* " + addr;
+    if (spot) msg += "\n*الموقع:* https://maps.google.com/?q=" + spot[0] + "," + spot[1];
+    msg += "\n*تلفون:* " + local(phone);
+
+    waUrl = "https://wa.me/" + driver + "?text=" + encodeURIComponent(msg);
+    $("again").href = waUrl;
+    show("order", false); show("done", true); window.scrollTo(0, 0);
+    record({ a: "new", id: new Date().getTime().toString(36) + Math.random().toString(36).slice(2, 10), what: what, from: from, addr: addr, map: spot ? spot.join(",") : "", phone: local(phone) });
+    setTimeout(function () { location.href = waUrl; }, cfg.sheet && !navigator.sendBeacon ? 700 : 0);
+    return false;
+  };
+  $("new").onclick = function () { location.reload(); };
+})();
+</script>
+</body>
+</html>
