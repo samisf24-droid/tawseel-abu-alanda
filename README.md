@@ -1,1 +1,5 @@
-# tawseel-abu-alanda
+# توصيل أبو علندة
+
+- `index.html`: صفحة الطلب للزباين
+- `talabat.html`: لوحة الطلبات (بدها رمز)
+- `config.js`: الإعدادات
